@@ -1,9 +1,13 @@
 // Code.gs
 
-// IMPORTANT: Replace 'YOUR_GEMINI_API_KEY_HERE' with your actual Gemini API Key.
-// Get your API key from Google AI Studio: https://aistudio.google.com/app/apikey
-const GEMINI_API_KEY = 'YOUR_GEMINI_API_KEY_HERE'; 
-const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
+// The Gemini API key is stored in Script Properties, never in this file.
+// In the Apps Script editor: Project Settings > Script Properties > Add script property
+//   GEMINI_API_KEY  your key from https://aistudio.google.com/app/apikey
+//   GEMINI_MODEL    optional, for example gemini-flash-latest
+const SCRIPT_PROPERTIES = PropertiesService.getScriptProperties();
+const GEMINI_API_KEY = SCRIPT_PROPERTIES.getProperty('GEMINI_API_KEY');
+const GEMINI_MODEL = SCRIPT_PROPERTIES.getProperty('GEMINI_MODEL') || 'gemini-flash-latest';
+const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 /**
  * Handles GET requests. Not directly used for the quiz logic, but required for web app deployment.
@@ -21,6 +25,10 @@ function doGet() {
 function doPost(e) {
   const output = ContentService.createTextOutput();
   output.setMimeType(ContentService.MimeType.JSON);
+
+  if (!GEMINI_API_KEY) {
+    return output.setContent(JSON.stringify({ error: 'GEMINI_API_KEY is not set in Script Properties.' }));
+  }
 
   try {
     const requestType = e.parameter.type;
@@ -183,6 +191,7 @@ function callGeminiAPI(output, payload) {
   const options = {
     method: 'post',
     contentType: 'application/json',
+    headers: { 'x-goog-api-key': GEMINI_API_KEY },
     payload: JSON.stringify(payload),
     muteHttpExceptions: true // Prevents Apps Script from throwing an error on non-200 responses
   };
