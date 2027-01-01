@@ -1,0 +1,192 @@
+// The built-in question bank. No internet or AI is needed for these.
+
+// Technical: [level, question, options (the first one is correct), why]
+const TECHNICAL = {
+  JavaScript: [
+    ['easy', 'What does `typeof null` return?', ['"object"', '"null"', '"undefined"', '"boolean"'], 'It is a mistake from the first version of JavaScript that was kept so old pages do not break. Use `value === null` to check for null.'],
+    ['easy', 'How do `==` and `===` differ?', ['`==` converts types before comparing, `===` does not', '`===` compares memory addresses for all values', '`==` only works on numbers', 'They are the same in modern browsers'], '`"5" == 5` is true because the string is converted. `"5" === 5` is false because the types differ.'],
+    ['easy', 'Which method returns a new array with every item changed by a function?', ['map', 'forEach', 'push', 'some'], '`map` builds a new array from the returned values. `forEach` returns undefined.'],
+    ['medium', 'What is a closure?', ['A function that keeps access to variables from where it was created', 'A way to stop a loop early', 'A function that runs only once', 'An object that cannot be changed'], 'The inner function remembers the variables around it, even after the outer function has finished.'],
+    ['medium', 'In what order does this print? `console.log(1); setTimeout(() => console.log(2), 0); Promise.resolve().then(() => console.log(3)); console.log(4);`', ['1, 4, 3, 2', '1, 2, 3, 4', '1, 4, 2, 3', '1, 3, 4, 2'], 'Normal code runs first. Then promise callbacks (microtasks) run, and timers run after that.'],
+    ['medium', 'What does `this` refer to inside an arrow function?', ['The `this` of the surrounding code', 'The object before the dot', 'Always the window', 'The function itself'], 'Arrow functions have no `this` of their own, so they use the one from the surrounding scope.'],
+    ['hard', 'Why can adding event listeners to removed DOM elements leak memory?', ['Code that still refers to the element stops it from being freed', 'Listeners are copied every second', 'The browser never frees any element', 'Listeners are stored on disk'], 'An element can only be freed when nothing can reach it. A closure or a list that still holds it keeps it alive.'],
+    ['hard', 'What does `Promise.all` do when one promise rejects?', ['It rejects at once with that reason', 'It waits for all, then returns the errors', 'It ignores the rejected promise', 'It tries that promise again'], 'The combined promise rejects with the first rejection. Use `Promise.allSettled` to get every result.'],
+    ['hard', 'How does debouncing differ from throttling?', ['Debounce waits for a pause, throttle runs at most once per interval', 'Throttle waits for a pause, debounce runs at a fixed rate', 'Debounce is for the network, throttle is for timers', 'There is no difference'], 'Debounce suits a search box, which waits until typing stops. Throttle suits scrolling, which needs regular updates.'],
+  ],
+  Python: [
+    ['easy', 'Which of these types can be changed after it is created?', ['list', 'tuple', 'str', 'int'], 'Lists are mutable. Tuples, strings and integers are not: an operation on them makes a new object.'],
+    ['easy', 'What does `len({1, 2, 2, 3})` return?', ['3', '4', '2', 'It raises an error'], 'A set keeps only unique values, so the second 2 is dropped.'],
+    ['easy', 'What is the result of `7 // 2`?', ['3', '3.5', '4', '1'], '`//` divides and rounds down. `%` would give the remainder, 1.'],
+    ['medium', 'What happens with `def add(x, items=[])` if it appends to `items` and is called twice?', ['Both calls share the same list', 'Each call gets a new list', 'The second call raises an error', 'The list is emptied between calls'], 'Default values are created once, when the function is defined. Use `items=None` and create the list inside.'],
+    ['medium', 'What does a function with `yield` return when you call it?', ['A generator that produces values as they are needed', 'A list of all values', 'The first value only', 'None'], 'Nothing in the body runs until you ask for a value, so large sequences need little memory.'],
+    ['medium', 'What does a decorator do?', ['Takes a function and returns a function to use in its place', 'Adds a comment to a function', 'Makes a function private', 'Compiles a function to C'], '`@log` above `def f` is the same as writing `f = log(f)`.'],
+    ['hard', 'In standard CPython with the GIL, what helps most with heavy calculation on several cores?', ['multiprocessing', 'threading', 'asyncio', 'A larger recursion limit'], 'The GIL lets one thread run Python code at a time. Separate processes each have their own interpreter.'],
+    ['hard', 'What does defining `__slots__` on a class usually do?', ['Saves memory by removing the per-object `__dict__`', 'Makes its methods run in parallel', 'Makes the class abstract', 'Sorts its attributes'], 'Attributes get fixed places, so instances are smaller and you cannot add new attributes freely.'],
+    ['hard', 'How does `copy.deepcopy` differ from `copy.copy`?', ['It also copies the objects inside', 'It copies only the keys', 'It is a faster version of the same thing', 'It works only on lists'], 'A shallow copy shares its inner objects with the original, so changing one of them affects both.'],
+  ],
+  Java: [
+    ['easy', 'How do you compare the text of two strings?', ['a.equals(b)', 'a == b', 'a = b', 'compare(a, b)'], '`==` checks whether both names refer to the same object. `equals` compares the characters.'],
+    ['easy', 'Which collection does not allow duplicates?', ['Set', 'List', 'ArrayList', 'Array'], 'A Set holds each value once, decided by `equals` and, for HashSet, `hashCode`.'],
+    ['easy', 'What does `final` mean on a variable?', ['It can be assigned only once', 'It is deleted at the end', 'It is shared by all classes', 'Its object can never change inside'], 'The name cannot point to something else. The object it points to may still change.'],
+    ['medium', 'Why must you override `hashCode` when you override `equals`?', ['Equal objects must have equal hash codes, or HashMap breaks', 'The compiler refuses otherwise', 'It makes `equals` faster', 'It stops inheritance'], 'HashMap first picks a bucket by hash code. Two equal objects in different buckets would never find each other.'],
+    ['medium', 'What happens to generic types such as `List<String>` at run time?', ['The type argument is erased', 'It becomes an array of String', 'It is checked on every read', 'It is saved in a separate file'], 'Type erasure removes it after compiling, so the running program sees a plain List.'],
+    ['medium', 'How does an abstract class differ from an interface?', ['It can hold instance fields and constructors', 'It can be created with new', 'A class can extend many of them', 'It cannot have any finished methods'], 'A class extends one abstract class but can implement many interfaces.'],
+    ['hard', 'What does `volatile` guarantee?', ['Other threads see the latest write', 'That `count++` is safe between threads', 'That only one thread enters a method', 'That a value never changes'], 'It gives visibility and ordering, not atomic updates. `count++` still needs AtomicInteger or a lock.'],
+    ['hard', 'Where do objects created with `new` normally live?', ['On the heap', 'On the thread stack', 'In the class file', 'In the string pool'], 'The heap is shared and garbage collected. Stacks hold local variables and references.'],
+    ['hard', 'Two threads each hold one lock and wait for the other. What is a good fix?', ['Always take locks in the same order', 'Add more threads', 'Use larger stacks', 'Call `System.gc()`'], 'This is a deadlock. A fixed lock order means a circle of waiting threads cannot form.'],
+  ],
+  'C++': [
+    ['easy', 'What does a pointer hold?', ['A memory address', 'A copy of a value', 'The size of a value', 'The name of a variable'], 'You reach the value at that address with `*p`.'],
+    ['easy', 'What is the index of the last item in an array of `n` items?', ['n - 1', 'n', 'n + 1', '1'], 'Counting starts at 0. Reading index n is undefined behaviour.'],
+    ['easy', 'Which one releases memory made with `new int[10]`?', ['delete[] p;', 'delete p;', 'free(p);', 'p.clear();'], 'Memory from `new[]` must be released with `delete[]`.'],
+    ['medium', 'Which smart pointer has a single owner?', ['std::unique_ptr', 'std::shared_ptr', 'std::weak_ptr', 'std::vector'], 'It cannot be copied, only moved, and it deletes its object when it goes out of scope.'],
+    ['medium', 'Why give a base class a virtual destructor?', ['So deleting through a base pointer also runs the derived destructor', 'So the class uses less memory', 'So it can be copied', 'So it can be created on the heap'], 'Without one, deleting a derived object through a base pointer is undefined behaviour.'],
+    ['medium', 'How fast is a lookup in `std::map`?', ['O(log n)', 'O(1)', 'O(n)', 'O(n log n)'], 'It is a sorted tree. `std::unordered_map` is a hash table with O(1) average lookup.'],
+    ['hard', 'What does `std::move` do by itself?', ['Casts to an rvalue so that a move is allowed', 'Copies memory to a new place', 'Deletes the original object', 'Swaps two objects'], 'It moves nothing. The move happens when a move constructor or move assignment receives the result.'],
+    ['hard', 'What is RAII?', ['Tying a resource to the lifetime of an object', 'Running all code in parallel', 'Avoiding every use of classes', 'Checking types while the program runs'], 'The constructor takes the resource and the destructor gives it back, even when an exception is thrown.'],
+    ['hard', 'Two threads write the same plain `int` with no lock. What does the standard say?', ['The behaviour is undefined', 'The last write always wins', 'The compiler adds a lock', 'The value becomes 0'], 'This is a data race. Use `std::atomic<int>` or a mutex.'],
+  ],
+  DSA: [
+    ['easy', 'What must be true of an array before you use binary search?', ['It is sorted', 'It has no duplicates', 'Its length is a power of two', 'It holds only numbers'], 'Each step throws away half the array, which is only safe if the order is known.'],
+    ['easy', 'Which structure removes the most recently added item first?', ['Stack', 'Queue', 'Heap', 'Linked list'], 'A stack is last in, first out. A queue is first in, first out.'],
+    ['easy', 'How long does it take to add an item at the front of a singly linked list?', ['O(1)', 'O(n)', 'O(log n)', 'O(n²)'], 'Only the new node and the head change, whatever the length.'],
+    ['medium', 'Which traversal of a binary search tree visits the keys in sorted order?', ['In-order', 'Pre-order', 'Post-order', 'Level order'], 'It visits the left side, then the node, then the right side.'],
+    ['medium', 'Which search finds the fewest steps between two nodes in an unweighted graph?', ['Breadth-first search', 'Depth-first search', 'Binary search', 'Topological sort'], 'It explores all nodes one step away, then two steps, so the first time it arrives is the shortest way.'],
+    ['medium', 'What is the worst case of quicksort with a bad choice of pivot?', ['O(n²)', 'O(n log n)', 'O(n)', 'O(log n)'], 'If each pivot is the smallest or largest item, every step removes only one item. Random pivots make this unlikely.'],
+    ['hard', 'Why does Dijkstra’s algorithm fail with negative edges?', ['It treats a visited node’s distance as final', 'It cannot store negative numbers', 'It needs a connected graph', 'It only works on trees'], 'A later negative edge could make a finished node cheaper. Bellman-Ford handles that case.'],
+    ['hard', 'What two properties does a problem need for dynamic programming?', ['Overlapping subproblems and optimal substructure', 'Sorted input and unique values', 'A tree shape and integer weights', 'Randomness and recursion'], 'The best answer is built from best smaller answers, and those smaller answers are needed again and again.'],
+    ['hard', 'How long does it take to build a heap from `n` unordered items, done the best way?', ['O(n)', 'O(n log n)', 'O(log n)', 'O(n²)'], 'Sifting down from the middle does little work for most nodes, and the total adds up to O(n).'],
+  ],
+  SQL: [
+    ['easy', 'Which clause filters rows before grouping?', ['WHERE', 'HAVING', 'ORDER BY', 'LIMIT'], 'WHERE works on rows. HAVING works on groups after GROUP BY.'],
+    ['easy', 'What does a LEFT JOIN return?', ['Every left row, with NULLs where nothing matches', 'Only rows that match on both sides', 'Every right row', 'All possible pairs'], 'INNER JOIN would drop the left rows that have no match.'],
+    ['easy', 'How do you find rows where `email` has no value?', ['WHERE email IS NULL', 'WHERE email = NULL', "WHERE email = ''", 'WHERE NOT email'], 'Comparing anything with NULL gives unknown, so `= NULL` never matches.'],
+    ['medium', 'What does `COUNT(phone)` count?', ['Rows where phone is not NULL', 'All rows', 'Different phone numbers', 'Rows where phone is NULL'], '`COUNT(*)` counts all rows and `COUNT(DISTINCT phone)` counts different values.'],
+    ['medium', 'Two people share the top salary. What rank does the next person get from `RANK()`?', ['3', '2', '1', '4'], '`RANK()` leaves a gap after a tie. `DENSE_RANK()` would give 2.'],
+    ['medium', 'How do UNION and UNION ALL differ?', ['UNION removes duplicate rows', 'UNION ALL removes duplicate rows', 'UNION joins columns side by side', 'UNION ALL sorts the result'], 'UNION ALL keeps everything and is faster, because it has no duplicates to look for.'],
+    ['hard', 'There is an index on `(city, age)`. Which filter can use it least well?', ['WHERE age = 30', "WHERE city = 'Pune'", "WHERE city = 'Pune' AND age = 30", "WHERE city = 'Pune' AND age > 30"], 'The index is sorted by city first. Without a city, the ages are spread all over it.'],
+    ['hard', 'Why can `WHERE YEAR(created) = 2026` be slow on an indexed column?', ['The function hides the column from a plain index', 'Years are not indexed by any database', 'It locks the table', 'It returns duplicates'], 'Use a range: `created >= \'2026-01-01\' AND created < \'2027-01-01\'`.'],
+    ['hard', 'What is the safest way to put user input into a query?', ['Parameters in a prepared statement', 'Joining strings after trimming', 'Removing quotes by hand', 'Checking the length'], 'Parameters are sent as data, so the input can never become part of the SQL itself.'],
+  ],
+  'HTML and CSS': [
+    ['easy', 'Which element is best for the main navigation links of a page?', ['<nav>', '<div>', '<section>', '<aside>'], 'Screen readers announce it as navigation, so people can jump straight to it.'],
+    ['easy', 'With `box-sizing: border-box`, what does `width` include?', ['Content, padding and border', 'Only the content', 'Content, padding, border and margin', 'Content and margin'], 'Margin is never part of the width.'],
+    ['easy', 'What is the `alt` text of an image for?', ['People who cannot see the image', 'Making the image load faster', 'The title shown in the tab', 'Setting the image size'], 'Screen readers read it, and browsers show it if the image fails to load.'],
+    ['medium', 'In a flex row, which property places items along the row?', ['justify-content', 'align-items', 'align-content', 'vertical-align'], '`justify-content` works along the main axis. `align-items` works across it.'],
+    ['medium', 'What is `position: absolute` measured from?', ['The nearest positioned ancestor', 'The browser window always', 'The previous element', 'The end of the page'], 'If no ancestor is positioned, it uses the initial containing block, at the top of the page.'],
+    ['medium', 'Which selector wins?', ['#menu', '.menu.open', 'nav a', 'a:hover'], 'One id counts more than any number of classes, pseudo-classes or elements.'],
+    ['hard', 'Which properties are cheapest to animate?', ['transform and opacity', 'width and height', 'top and left', 'margin and padding'], 'The browser can usually animate them without working out the layout again.'],
+    ['hard', 'When should you use ARIA roles?', ['When no built-in element does the job', 'On every element', 'Only on images', 'In place of labels'], 'A real `<button>` already has the role, the focus and the keyboard behaviour.'],
+    ['hard', 'What creates a new stacking context?', ['opacity below 1', 'display: block', 'color', 'font-size'], 'So do transform, and position with a z-index. A child cannot rise above its own stacking context.'],
+  ],
+  DBMS: [
+    ['easy', 'What does a primary key do?', ['Identifies each row uniquely', 'Encrypts a table', 'Links to another database', 'Sorts the rows on screen'], 'It must be unique and cannot be NULL.'],
+    ['easy', 'What does a foreign key protect?', ['That a referenced row exists', 'That a column is encrypted', 'That a table is backed up', 'That names are unique'], 'This is called referential integrity.'],
+    ['easy', 'Which command removes rows but keeps the table?', ['DELETE', 'DROP', 'ALTER', 'CREATE'], 'DROP removes the table itself.'],
+    ['medium', 'A table in 2NF has a non-key column that depends on another non-key column. Which form does it break?', ['3NF', '1NF', '2NF', 'None'], '3NF removes these transitive dependencies, such as a city that depends on a postcode.'],
+    ['medium', 'What is the cost of adding an index?', ['Slower writes and more storage', 'Slower reads', 'Lost data', 'Weaker security'], 'Every insert, update or delete must also update the index.'],
+    ['medium', 'What is a view?', ['A saved query used like a table', 'A copy of a table on disk', 'A type of index', 'A user account'], 'An ordinary view stores no rows. A materialised view does.'],
+    ['hard', 'What does the I in ACID mean?', ['Concurrent transactions do not disturb each other', 'Data is stored in indexes', 'Transactions run instantly', 'Inputs are checked'], 'Isolation has levels, from read uncommitted to serializable.'],
+    ['hard', 'A transaction reads a row twice and gets different values. What is this called?', ['Non-repeatable read', 'Dirty read', 'Deadlock', 'Lost index'], 'Another transaction committed a change in between. Repeatable read isolation prevents it.'],
+    ['hard', 'During a network split, what must a distributed store give up under the CAP theorem?', ['Consistency or availability', 'Partition tolerance or speed', 'Storage or memory', 'Security or backups'], 'The split has happened, so it either refuses some requests or may answer with old data.'],
+  ],
+  'AI and ML': [
+    ['easy', 'You have emails marked spam or not spam. What type of learning fits?', ['Supervised', 'Unsupervised', 'Reinforcement', 'None of these'], 'The labels are the answers that the model learns from.'],
+    ['easy', 'Why keep a separate test set?', ['To measure the model on data it has not seen', 'To train faster', 'To get more training data', 'To remove outliers'], 'A model can memorise its training data, so the score there says little.'],
+    ['easy', 'What does k-nearest neighbours do for a new point?', ['Looks at the closest known points', 'Draws one straight line', 'Builds a tree', 'Trains a network'], 'For classification, it takes the most common label among the k closest points.'],
+    ['medium', 'Training accuracy is 99% and test accuracy is 70%. What is wrong?', ['Overfitting', 'Underfitting', 'A learning rate of zero', 'Nothing'], 'The model learned the noise. Try more data, a simpler model or regularisation.'],
+    ['medium', 'Missing a disease is far worse than a false alarm. Which measure matters most?', ['Recall', 'Precision', 'Accuracy', 'Training time'], 'Recall is the share of real cases that were found.'],
+    ['medium', 'What must you choose before running K-means?', ['The number of clusters', 'The labels', 'The test accuracy', 'The depth of the tree'], 'The elbow method or silhouette score can help you choose it.'],
+    ['hard', 'You scale the data using all rows and then split it. What is the problem?', ['Data leakage', 'Underfitting', 'Class imbalance', 'Too few features'], 'The training data now knows something about the test set. Fit the scaler on the training part only.'],
+    ['hard', 'What does L1 regularisation tend to do that L2 does not?', ['Set some weights to exactly zero', 'Make every weight larger', 'Remove the need for data', 'Turn regression into classification'], 'So it also selects features. L2 shrinks weights but rarely to zero.'],
+    ['hard', 'A live model slowly gets worse though nobody changed it. What is a likely cause?', ['The incoming data has changed', 'The weights wear out', 'The test set got larger', 'The code was compiled'], 'This is drift. Watch the inputs and results, and retrain when they move.'],
+  ],
+  'Deep learning': [
+    ['easy', 'Why do networks need activation functions?', ['Without them, many layers act like one linear layer', 'They load the data', 'They make the network smaller', 'They choose the learning rate'], 'A chain of linear steps is still linear, so it cannot learn curved patterns.'],
+    ['easy', 'What does ReLU give for −3?', ['0', '−3', '3', '1'], 'ReLU returns the larger of 0 and the input.'],
+    ['easy', 'What does backpropagation work out?', ['How the loss changes with each weight', 'The best number of layers', 'The labels of the data', 'The size of a batch'], 'It uses the chain rule from the last layer back to the first. The optimiser then changes the weights.'],
+    ['medium', 'Why are convolutional layers good for images?', ['The same small filter is used across the whole image', 'They ignore the position of pixels', 'They need no training', 'They only work in colour'], 'Sharing weights needs far fewer parameters and finds a pattern wherever it appears.'],
+    ['medium', 'What problem were LSTMs made to reduce?', ['Vanishing gradients over long sequences', 'Slow disks', 'Too many labels', 'Images of different sizes'], 'Gates and a cell state let information pass over many steps.'],
+    ['medium', 'You have 500 photos and need a classifier. What is a good first step?', ['Fine-tune a network trained on many images', 'Train a very large network from nothing', 'Remove the validation set', 'Use a higher resolution only'], 'This is transfer learning. The early layers already know edges and textures.'],
+    ['hard', 'Why do transformers need positional information?', ['Attention alone does not know the order of the tokens', 'It makes the vocabulary smaller', 'It stops overfitting', 'GPUs require it'], 'Without it, a shuffled sentence would look the same to self-attention.'],
+    ['hard', 'What do the skip connections in ResNet help with?', ['Training very deep networks', 'Loading images faster', 'Using fewer classes', 'Avoiding a loss function'], 'Gradients can flow through the shortcut, and a block only has to learn the difference.'],
+    ['hard', 'A GAN’s generator makes nearly the same image every time. What is this called?', ['Mode collapse', 'Dropout', 'Early stopping', 'Gradient clipping'], 'It found a few outputs that fool the discriminator and stopped exploring.'],
+  ],
+};
+
+// Behavioural: written answers, checked against the STAR method.
+const BEHAVIOURAL = {
+  'STAR practice': [
+    ['easy', 'Tell me about a project you are proud of.'],
+    ['easy', 'Describe a time you learned a new tool quickly.'],
+    ['medium', 'Tell me about a deadline that was at risk. What did you do?'],
+    ['medium', 'Describe a bug that took you a long time to find.'],
+    ['hard', 'Tell me about a time you failed. What changed afterwards?'],
+    ['hard', 'Describe a decision you made without enough information.'],
+  ],
+  Teamwork: [
+    ['easy', 'Describe a team you enjoyed working in. What was your part?'],
+    ['easy', 'Tell me about a time you helped a teammate.'],
+    ['medium', 'Describe a disagreement with a teammate. How did it end?'],
+    ['medium', 'Tell me about a time someone in your group did not do their share.'],
+    ['hard', 'Describe a time you had to give someone difficult feedback.'],
+    ['hard', 'Tell me about a time you were wrong in a team discussion.'],
+  ],
+  Leadership: [
+    ['easy', 'Tell me about a time you started something without being asked.'],
+    ['easy', 'Describe a time you explained something difficult to others.'],
+    ['medium', 'Describe a time you had to choose what the team would not do.'],
+    ['medium', 'Tell me about a time you kept a group going when motivation was low.'],
+    ['hard', 'Describe a time you changed how a group worked. Who disagreed?'],
+    ['hard', 'Tell me about a risk you took on behalf of a team.'],
+  ],
+};
+const STAR = [
+  ['Situation', 'I said where and when this happened, in a sentence or two.'],
+  ['Task', 'I said what I was responsible for.'],
+  ['Action', 'I described what I did, step by step, not only what “we” did.'],
+  ['Result', 'I said how it ended, with a number or a clear change, and what I learned.'],
+];
+
+// System design: written answers, checked against the points a good answer covers.
+const DESIGN = {
+  'Application architecture': [
+    ['easy', 'Design a link shortener for a small company.', ['A create endpoint and a redirect endpoint', 'How short codes are made and kept unique', 'A table that maps each code to its link', 'What happens with an unknown or expired code']],
+    ['easy', 'Design a to-do app that works on a phone and a laptop.', ['The clients, an API and a database', 'How a person signs in', 'The data model for lists and tasks', 'How two devices stay the same']],
+    ['medium', 'Design the backend of a chat app for 100,000 users.', ['A lasting connection such as WebSockets', 'How a message reaches someone on another server', 'How messages are stored and ordered', 'What happens when someone is offline']],
+    ['medium', 'Design a ticket booking site where two people want the same seat.', ['A lock or a hold that expires', 'A transaction or unique rule in the database', 'What happens when payment fails', 'How traffic is handled when sales open']],
+    ['hard', 'Design a payment service that must never charge twice.', ['Idempotency keys for each request', 'A ledger that is only added to', 'Retries and checking against the provider', 'How a half-finished payment is recovered']],
+    ['hard', 'Design a news feed for 50 million users.', ['Building feeds on write, on read, or both', 'Accounts with very many followers', 'Caching, and splitting up the data', 'Where slightly old data is acceptable']],
+  ],
+  Performance: [
+    ['easy', 'A page with 200 photos loads slowly. What do you do?', ['Measure first, and name a tool', 'Load images only when they are needed', 'Right-sized, compressed images', 'Caching or a CDN']],
+    ['easy', 'A list endpoint takes 4 seconds. Where do you look?', ['Look at the query and its plan', 'A missing index', 'Many small queries in a loop (N+1)', 'Return pages, not every row']],
+    ['medium', 'Traffic grows ten times during a sale. How do you prepare?', ['A load test with real numbers', 'Servers without state behind a load balancer', 'A cache for popular data', 'A queue for slow work, and limits']],
+    ['medium', 'Your cache makes pages fast but sometimes shows old prices. Fix it.', ['How long entries live', 'Clearing an entry when a price changes', 'Checking the real price at checkout', 'Many requests when an entry expires']],
+    ['hard', 'One request passes through 12 services and is sometimes slow. Find out why.', ['A trace id passed through every service', 'The slowest 1%, not only the average', 'Timeouts, retries and waiting for connections', 'A fix, and proof that it worked']],
+    ['hard', 'Count live views for a stream with a million viewers.', ['Accept an approximate count', 'Gather counts in steps, not one counter', 'Update the number every few seconds', 'Viewers who leave without telling you']],
+  ],
+  'Component design': [
+    ['easy', 'Design a reusable button for a design system.', ['Variants and sizes as named options', 'Loading and disabled states', 'Keyboard focus and a real button element', 'What the component should not decide']],
+    ['easy', 'Design the API contract for a list of products.', ['Clear names and types in the response', 'Paging and sorting', 'Errors in one shape', 'How to change it without breaking clients']],
+    ['medium', 'Design a search box with suggestions.', ['Waiting until typing pauses', 'Ignoring answers that arrive late', 'Arrow keys, Enter and Escape', 'Empty, loading and error states']],
+    ['medium', 'Design a form with five steps that people may leave and return to.', ['Where the answers are kept between steps', 'Checks at each step and on the server', 'Moving back without losing answers', 'What happens with two open tabs']],
+    ['hard', 'Design a data table for 100,000 rows.', ['Drawing only the rows on screen', 'Sorting and filtering on the server', 'Keyboard and screen reader use', 'A simple API that can be extended']],
+    ['hard', 'Design a component library used by eight teams.', ['Versions, and how breaking changes are announced', 'Design tokens for theme values', 'Tests for behaviour, looks and accessibility', 'How teams ask for and add things']],
+  ],
+};
+
+// Coding: the same function in both languages, checked with real test cases.
+const CODING = [
+  ['easy', 'countVowels', ['text'], 'Return how many vowels (a, e, i, o, u) are in `text`. Capital letters count too.', [[['Interview'], 4], [['rhythm'], 0], [['AEIOU aeiou'], 10], [[''], 0]]],
+  ['easy', 'secondLargest', ['numbers'], 'Return the second largest different number. Return -1 if there is none. All numbers are positive.', [[[[4, 9, 2, 7]], 7], [[[5, 5, 5]], -1], [[[10, 10, 8]], 8], [[[3]], -1]]],
+  ['easy', 'isPalindrome', ['text'], 'Return true if `text` reads the same both ways. Ignore capitals, spaces and punctuation.', [[['Never odd or even'], true], [['Interview'], false], [['A man, a plan, a canal: Panama'], true], [[''], true]]],
+  ['medium', 'twoSum', ['numbers', 'target'], 'Return the positions of the two numbers that add up to `target`, smaller position first. Exactly one pair exists.', [[[[2, 7, 11, 15], 9], [0, 1]], [[[3, 2, 4], 6], [1, 2]], [[[3, 3], 6], [0, 1]], [[[-4, 1, 9, 6], 2], [0, 3]]]],
+  ['medium', 'isBalanced', ['text'], 'Return true if every bracket (), [] and {} in `text` is closed in the right order.', [[['{[()]}'], true], [['(]'], false], [['((a + b) * c)'], true], [['(('], false], [[')('], false]]],
+  ['medium', 'longestUnique', ['text'], 'Return the length of the longest stretch of `text` with no repeated character.', [[['abcabcbb'], 3], [['bbbb'], 1], [['pwwkew'], 3], [[''], 0], [['abba'], 2]]],
+  ['hard', 'minCoins', ['coins', 'amount'], 'Return the fewest coins that add up to `amount`. Each coin can be used many times. Return -1 if it cannot be done.', [[[[1, 3, 4], 6], 2], [[[2], 3], -1], [[[1, 2, 5], 11], 3], [[[7], 0], 0], [[[1, 5, 12, 25], 60], 4]]],
+  ['hard', 'editDistance', ['a', 'b'], 'Return the fewest single-letter inserts, deletes or changes that turn `a` into `b`.', [[['kitten', 'sitting'], 3], [['', 'abc'], 3], [['flaw', 'lawn'], 2], [['same', 'same'], 0]]],
+  ['hard', 'shortestPath', ['grid'], 'Cells are 0 (open) or 1 (wall). Return the fewest moves from the top left to the bottom right, going up, down, left or right. Return -1 if there is no way.', [[[[[0, 0, 0], [1, 1, 0], [0, 0, 0]]], 4], [[[[0, 1], [1, 0]]], -1], [[[[0]]], 0], [[[[0, 1, 0, 0], [0, 1, 0, 1], [0, 0, 0, 0]]], 5]]],
+];
+
+if (typeof module !== 'undefined') module.exports = { TECHNICAL, BEHAVIOURAL, STAR, DESIGN, CODING };
