@@ -1,98 +1,69 @@
-# AI-Powered-Mock-Interview-Platform
-The AI-Powered Mock Interview Platform is a web-based application designed to help students and freshers practice technical interview questions.   
-It dynamically generates multiple-choice interview questions and evaluates user answers using Google's Gemini AI, providing instant feedback and scoring.
+# AI-Powered Mock Interview Platform
 
----
+Interview practice in the browser. Gemini writes a new question for your topic and level, then scores your answer and explains it.
 
-## 🚀 Features
-- AI-generated technical interview questions
-- Difficulty-based question generation (Easy / Medium / Hard)
-- Real-time answer evaluation with feedback
-- Score assignment based on correctness and concept clarity
-- Prevents repeated questions in the same session
-- Lightweight and browser-based frontend
+![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat&logo=html5&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![Google Apps Script](https://img.shields.io/badge/Google%20Apps%20Script-4285F4?style=flat&logo=googleappsscript&logoColor=white)
+![Gemini API](https://img.shields.io/badge/Gemini%20API-4285F4?style=flat&logo=googlegemini&logoColor=white)
 
----
+**Live demo:** not hosted yet. Follow the steps below to run it.
 
-## 🛠️ Tech Stack
-### Frontend
-- HTML
-- CSS
-- JavaScript
+## How it works
 
-### Backend
-- Google Apps Script
-
-### AI Integration
-- Gemini API (`gemini-2.0-flash`)
-
----
-
-## ⚙️ Architecture
-```
-Frontend (HTML + JavaScript)
-        ↓
-Google Apps Script (doPost handler)
-        ↓
-Gemini API
-        ↓
-JSON Response
-        ↓
-Displayed on UI
+```mermaid
+flowchart LR
+    U["Pick a topic<br/>and difficulty"] --> Q["Gemini writes<br/>a question"]
+    Q --> A["You answer"]
+    A --> E["Gemini scores it<br/>from 1 to 10"]
+    E --> F["Feedback<br/>on the page"]
+    F -- "next question" --> Q
 ```
 
----
+The page is `interview.html`. It sends requests to a Google Apps Script web app (`code.gs`), which holds the API key and calls Gemini.
 
-## 🖥️ How to Run the Project
+## Features
 
-### 1️⃣ Frontend Setup
-- Open the `frontend/index.html` file in any modern web browser
-- No server or installation required
+- Technical, behavioral, system design and coding practice
+- Easy, medium and hard levels
+- A score and written feedback for each answer
+- Questions already asked are left out of new requests
+- Questions can be read aloud by the browser
 
----
+## Set it up
 
-### 2️⃣ Backend Setup (Google Apps Script)
-1. Go to Google Apps Script
-2. Create a new project
-3. Paste the code from `backend/Code.gs`
-4. Add your Gemini API key in **Script Properties**
-   - Key: `GEMINI_API_KEY`
-   - Value: your API key
-5. Deploy the project as a **Web App**
-   - Execute as: Me
-   - Access: Anyone
-6. Copy the deployed Web App URL
+You need a Google account and a Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey).
 
----
+**Backend**
 
-### 3️⃣ Connect Frontend to Backend
-- Paste the deployed Apps Script Web App URL into the `fetch()` call inside your frontend JavaScript
+1. Create a project at [script.google.com](https://script.google.com/) and replace its code with `code.gs`.
+2. Open **Project Settings > Script Properties** and add `GEMINI_API_KEY` with your key.
+3. Choose **Deploy > New deployment > Web app**. Set **Execute as** to *Me* and **Who has access** to *Anyone*.
+4. Copy the web app URL.
 
----
+To use another model, add a `GEMINI_MODEL` property. The default is `gemini-flash-latest`.
 
-## 🔐 Security Notes
-- Gemini API key is stored securely using Apps Script Properties
-- API key is not exposed in frontend code or committed to GitHub
+**Page**
 
----
+1. Clone this repository.
 
-## 🎯 Use Cases
-- Technical interview practice for students and freshers
-- Campus placement preparation
-- Programming concept evaluation
-- Mock interview simulations
+   ```bash
+   git clone https://github.com/Vaishnavikillamsetty/AI-Powered-Mock-Interview-Platform.git
+   ```
 
----
+2. In `interview.html`, find this line and put your web app URL between the quotes:
 
-## 🔮 Future Enhancements
-- User authentication
-- Interview history and analytics
-- Resume-based personalized questions
-- Voice-based mock interviews
-- Timed interview sessions
+   ```js
+   const APPS_SCRIPT_WEB_APP_URL = 'APPS_SCRIPT_WEB_APP_URL';
+   ```
 
----
+3. Open `interview.html` in a browser.
 
-## 👩‍💻 Author
-Vaishnavi Killamsetty  
-B.Tech IT | Aspiring Full Stack Developer
+## Ideas for later
+
+User accounts, interview history, timed sessions and questions based on a resume.
+
+## Author
+
+Built by [Vaishnavi Killamsetty](https://github.com/Vaishnavikillamsetty).
